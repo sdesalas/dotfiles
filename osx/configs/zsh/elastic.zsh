@@ -72,23 +72,24 @@ kibana-init() {
   alias clean-es-data='echo "Cleaning KIBANA_VERSION=${KIBANA_VERSION}" && rm -rf $ES_DATA_HOME && echo ".. Done!"'
 
   # Start bootstrap process because something in package.json changed
-  alias start-reset='header "RESETTING [kibana-$KIBANA_VERSION]" && yarn kbn reset && nvm use && NODE_OPTIONS="--max_old_space_size=8192" yarn kbn bootstrap'
-  alias start-bootstrap='header "BOOTSTRAPPING [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && nvm use && NODE_OPTIONS="--max_old_space_size=8192" yarn kbn bootstrap && NODE_OPTIONS="--max_old_space_size=8192" node scripts/build_kibana_platform_plugins'
+  alias start-reset='header "RESETTING [kibana-$KIBANA_VERSION]" && pnpm kbn reset && nvm use && NODE_OPTIONS="--max_old_space_size=8192" pnpm kbn bootstrap'
+  alias start-clean-bootstrap='header "RESETTING [kibana-$KIBANA_VERSION]" && pnpm kbn clean && nvm use && NODE_OPTIONS="--max_old_space_size=8192" pnpm kbn bootstrap'
+  alias start-bootstrap='header "BOOTSTRAPPING [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && nvm use && NODE_OPTIONS="--max_old_space_size=8192" pnpm kbn bootstrap && NODE_OPTIONS="--max_old_space_size=8192" node scripts/build_kibana_platform_plugins'
   # alias b="header 'ONLY BOOTSTRAPPING \"kibana-$KIBANA_VERSION\" on \"$CURRENT_BRANCH\" branch/version' && start-bootstrap"
   alias start-bes="start-bootstrap && header 'STARTING ELASTICSEARCH for \"kibana-$KIBANA_VERSION\" on \"$CURRENT_BRANCH\" branch/version' && start-es"
   alias start-bess="start-bootstrap && header 'STARTING ELASTICSEARCH SERVERLESS \"kibana-$KIBANA_VERSION\"  on \"$CURRENT_BRANCH\" branch/version' && start-es-serverless"
   alias start-ces="clean-es-data && start-es"
-  alias start-cbes="clean-es-data && start-bootstrap && start-es"
+  alias start-cbes="clean-es-data && start-clean-bootstrap && start-es"
 
   # Start Elasticsearch
-  alias start-es='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && yarn es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
-  alias start-es-no-ml='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && yarn es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E xpack.ml.enabled=false -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
-  alias start-es-basic='yarn es snapshot --license basic -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
-  alias start-es-no-expensive-queries='yarn es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E search.allow_expensive_queries=false -E logger.org.elasticsearch.discovery=DEBUG'
-  alias start-es-source='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && yarn es source --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
-  alias start-es-serverless='yarn es serverless --projectType security --port=${ES_DEV_PORT}'
-  alias start-es-serverless-no-ssl='yarn es serverless --projectType=security --no-ssl --clean --kill'
-  alias start-es-unverified-snapshot='KBN_ES_SNAPSHOT_USE_UNVERIFIED=1 yarn es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
+  alias start-es='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && pnpm es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
+  alias start-es-no-ml='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && pnpm es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E xpack.ml.enabled=false -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
+  alias start-es-basic='pnpm es snapshot --license basic -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
+  alias start-es-no-expensive-queries='pnpm es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E search.allow_expensive_queries=false -E logger.org.elasticsearch.discovery=DEBUG'
+  alias start-es-source='header "STARTING ELASTICSEARCH for [kibana-$KIBANA_VERSION] on [$CURRENT_BRANCH] branch/version" && pnpm es source --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
+  alias start-es-serverless='pnpm es serverless --projectType security --port=${ES_DEV_PORT}'
+  alias start-es-serverless-no-ssl='pnpm es serverless --projectType=security --no-ssl --clean --kill'
+  alias start-es-unverified-snapshot='KBN_ES_SNAPSHOT_USE_UNVERIFIED=1 pnpm es snapshot --license trial -E xpack.security.authc.api_key.enabled=true -E path.data=${ES_DATA_HOME} -E http.port=${ES_DEV_PORT} -E transport.port=${ES_TRANSPORT_PORT}'
   alias start-es-11th-may='export ES_SNAPSHOT_MANIFEST="https://storage.googleapis.com/kibana-ci-es-snapshots-daily/9.5.0/archives/20260511-022512_32342fb5/manifest.json" && start-es'
   alias start-es-12th-may='export ES_SNAPSHOT_MANIFEST="https://storage.googleapis.com/kibana-ci-es-snapshots-daily/9.5.0/archives/20260512-022202_3cd6e1f7/manifest.json" && start-es'
   alias start-es-13th-may='export ES_SNAPSHOT_MANIFEST="https://storage.googleapis.com/kibana-ci-es-snapshots-daily/9.5.0/archives/20260513-022302_408cc295/manifest.json" && start-es'
@@ -99,11 +100,11 @@ kibana-init() {
 
   # Start Kibana
   alias start-bk='start-bootstrap && start-kibana'
-  alias start-kibana='yarn start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
-  alias start-kibana-serverless='yarn serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=https://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
-  alias start-kibana-serverlesst-to-normal-es='yarn serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=http://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
-  alias debug-kibana='yarn debug --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
-  alias debug-break-kibana='yarn debug-break --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=5601 --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias start-kibana='pnpm start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias start-kibana-serverless='pnpm serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=https://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias start-kibana-serverlesst-to-normal-es='pnpm serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=http://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias debug-kibana='pnpm debug --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias debug-break-kibana='pnpm debug-break --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=5601 --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
   alias get-kibana-pid='lsof -nP -iTCP:${KIBANA_DEV_PORT} -sTCP:LISTEN'
   alias kill-kibana-pid='kill -9 $(lsof -nP -tiTCP:${KIBANA_DEV_PORT} -sTCP:LISTEN) 2>/dev/null'
 
@@ -112,8 +113,8 @@ kibana-init() {
   alias fed="header 'DEBUGGING \"kibana-$KIBANA_VERSION\" on \"$CURRENT_BRANCH\" branch/version' && debug-kibana"
 
   # Generate fake source events from Endpoint Security to be able to quickly generate detection alerts
-  alias seed-endpoint-data='cd ./x-pack/solutions/security/plugins/security_solution && yarn test:generate --node http://elastic:changeme@127.0.0.1:${ES_DEV_PORT} --kibana http://elastic:changeme@0.0.0.0:${KIBANA_DEV_PORT}/kbn --numHosts=5 --numDocs=2 && popd'
-  alias seed-endpoint-data-serverless='cd ./x-pack/solutions/security/plugins/security_solution && yarn test:generate:serverless-dev --numHosts=5 --numDocs=2 && popd'
+  alias seed-endpoint-data='cd ./x-pack/solutions/security/plugins/security_solution && pnpm test:generate --node http://elastic:changeme@127.0.0.1:${ES_DEV_PORT} --kibana http://elastic:changeme@0.0.0.0:${KIBANA_DEV_PORT}/kbn --numHosts=5 --numDocs=2 && popd'
+  alias seed-endpoint-data-serverless='cd ./x-pack/solutions/security/plugins/security_solution && pnpm test:generate:serverless-dev --numHosts=5 --numDocs=2 && popd'
 
   # Start check
   alias start-check='node scripts/check.js'
@@ -160,8 +161,8 @@ kibana-init() {
   alias test-integration-runner-lists='node ./x-pack/scripts/functional_test_runner --config ./x-pack/test/lists_api_integration/security_and_spaces/config.ts'
 
   # Work with E2E tests (Cypress)
-  alias test-cypress-ess='cd ./x-pack/test/security_solution_cypress && yarn cypress:open:ess && popd'
-  alias test-cypress-serverless='cd ./x-pack/test/security_solution_cypress && yarn cypress:open:serverless && popd'
+  alias test-cypress-ess='cd ./x-pack/test/security_solution_cypress && pnpm cypress:open:ess && popd'
+  alias test-cypress-serverless='cd ./x-pack/test/security_solution_cypress && pnpm cypress:open:serverless && popd'
 
   # Backport a PR merged to the "main" branch
   alias start-backport='echo "calling node scripts/backport --pr.. (please pass in PR number)" && node scripts/backport --pr'
@@ -217,7 +218,7 @@ kibana-init() {
   alias mitm-har-ssl='mitmdump --mode reverse:https://localhost:9220 --listen-port 9221 --ssl-insecure --set hardump=./es-traffic.har'
   alias pr-files-by-owner='f() { (cd ${CODE_HOME}/elastic/kibana-operations/triage && node ./code-owners.js "$@"); unset -f f; }; f'
   alias precommit='node scripts/precommit_hook.js'
-  alias quick-checks='yarn quick-checks'
+  alias quick-checks='pnpm quick-checks'
   alias check-tasks='/Users/sdesalas/Code/sdesalas/kibana-knowledge/scripts/check-tasks.sh'
 
   alias change-history-to-main='PTH=x-pack/platform/packages/shared/kbn-change-history && rm -rf "../kibana-main/$PTH" && cp -r "./$PTH" "../kibana-main/$PTH"'
@@ -267,7 +268,7 @@ HEAP_TRACK_OUTPUT=/tmp/kibana-tracked-idle.heapsnapshot \
 ./build/default/kibana-9.5.0-SNAPSHOT-darwin-aarch64/bin/kibana'
 
   # Prod-like kibana
-  alias start-kibana-dist='yarn start --dist --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias start-kibana-dist='pnpm start --dist --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
   #alias start-kibana-build='node scripts/build_kibana_platform_plugins --dist --no-examples'
   alias start-kibana-serve='KBN_MEM_PROFILE=1 node scripts/kibana serve \
   --server.basePath="/kbn" \

@@ -20,10 +20,17 @@ alias v8-1400="export NODE_OPTIONS=\"--max_old_space_size=1400\""
 alias v8-800="export NODE_OPTIONS=\"--max_old_space_size=800\""
 
 # ------------------------------------------------------------------------------
-# Setup node version (used when operning terminal in VSCode)
+# Setup node version (used when opening terminal in VSCode)
 nvm use &> /dev/null
 
 echo "Using node: $(node -v)"
+
+# Corepack shims live in this Node's bin, so enable after nvm use.
+# Don't pin a version here — package.json "packageManager" does that per repo.
+if command -v corepack >/dev/null; then
+  corepack enable >/dev/null 2>&1
+  export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+fi
 
 # ------------------------------------------------------------------------------
 # Aliases
@@ -42,3 +49,10 @@ alias yb="yarn build"
 alias yst="yarn start"
 alias yl="yarn lint"
 alias yt="yarn test"
+
+# pnpm
+alias pd="pnpm dev"
+alias pb="pnpm build"
+alias pst="pnpm start"
+alias pl="pnpm lint"
+alias pt="pnpm test"

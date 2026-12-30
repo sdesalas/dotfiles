@@ -36,6 +36,7 @@ kibana-init() {
   KIBANA_PORTS[7th]=5607
   KIBANA_PORTS[9.5]=5608
   KIBANA_PORTS[9.6]=5609
+  KIBANA_PORTS[8.19]=5610
 
   ES_PORTS[main]=9200
   ES_PORTS[2nd]=9201
@@ -46,6 +47,7 @@ kibana-init() {
   ES_PORTS[7th]=9206
   ES_PORTS[9.5]=9207
   ES_PORTS[9.6]=9208
+  ES_PORTS[8.19]=9209
   export KIBANA_DEV_PORT=${KIBANA_PORTS[$KIBANA_VERSION]:-5601}
   export KIBANA_PROXY_PORT=$((KIBANA_DEV_PORT + 10))
   export ES_DEV_PORT=${ES_PORTS[$KIBANA_VERSION]:-9200}
@@ -101,10 +103,13 @@ kibana-init() {
   # Start Kibana
   alias start-bk='start-bootstrap && start-kibana'
   alias start-kibana='pnpm start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias start-kibana-1500='NODE_OPTIONS="--max_old_space_size=1500" pnpm start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT} 2>&1 | tee "kibana.output.$(date -u +%Y%m%dT%H%M).txt"'
+  alias start-kibana-1200='NODE_OPTIONS="--max_old_space_size=1200" pnpm start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT} 2>&1 | tee "kibana.output.$(date -u +%Y%m%dT%H%M).txt"'
+  alias start-kibana-900='NODE_OPTIONS="--max_old_space_size=900" pnpm start --server.basePath="/kbn" --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT} 2>&1 | tee "kibana.output.$(date -u +%Y%m%dT%H%M).txt"'
   alias start-kibana-serverless='pnpm serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=https://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
   alias start-kibana-serverlesst-to-normal-es='pnpm serverless-security --server.port=${KIBANA_DEV_PORT} --elasticsearch.hosts=http://localhost:${ES_DEV_PORT} --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
   alias debug-kibana='pnpm debug --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
-  alias debug-break-kibana='pnpm debug-break --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=5601 --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
+  alias debug-break-kibana='pnpm debug-break --elasticsearch.hosts="http://localhost:${ES_DEV_PORT}" --server.port=${KIBANA_DEV_PORT} --server.basePath="/kbn" --dev.basePathProxyTarget=${KIBANA_PROXY_PORT}'
   alias get-kibana-pid='lsof -nP -iTCP:${KIBANA_DEV_PORT} -sTCP:LISTEN'
   alias kill-kibana-pid='kill -9 $(lsof -nP -tiTCP:${KIBANA_DEV_PORT} -sTCP:LISTEN) 2>/dev/null'
 
